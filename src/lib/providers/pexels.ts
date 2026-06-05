@@ -69,6 +69,24 @@ export class PexelsAdapter {
       results: (body.photos ?? []).map(mapPhoto)
     };
   }
+
+  async testConnection() {
+    if (!this.apiKey) {
+      return {ok: false, status: 'missing_key', message: 'No Pexels API key configured'};
+    }
+
+    const response = await fetch('https://api.pexels.com/v1/search?query=calm&per_page=1', {
+      headers: {
+        Authorization: this.apiKey
+      }
+    });
+
+    return {
+      ok: response.ok,
+      status: response.ok ? 'connected' : 'failed',
+      message: response.ok ? 'Pexels connected' : `Pexels request failed: ${response.status}`
+    };
+  }
 }
 
 function mapPhoto(photo: any): PexelsResult {

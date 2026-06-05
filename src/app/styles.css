@@ -1,13 +1,17 @@
 :root {
-  --bg: #f6f7f4;
-  --ink: #141514;
-  --muted: #696f68;
-  --line: #d9ded6;
-  --panel: #ffffff;
-  --panel-strong: #ecf0e8;
-  --accent: #184d43;
-  --accent-2: #cce261;
-  --danger: #9d2d2d;
+  --bg: #100f1f;
+  --bg-2: #171329;
+  --ink: #f5f0ff;
+  --muted: #a89abc;
+  --line: #342a52;
+  --panel: #1c1730;
+  --panel-strong: #261d41;
+  --panel-soft: #211935;
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+  --accent-3: #c7f464;
+  --danger: #fb7185;
+  --shadow: rgba(7, 4, 18, 0.42);
 }
 
 * {
@@ -16,7 +20,9 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    linear-gradient(135deg, rgba(139, 92, 246, 0.12), transparent 34%),
+    linear-gradient(180deg, var(--bg), #151124 48%, #0e0c18);
   color: var(--ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -41,7 +47,7 @@ button {
 
 .sidebar {
   border-right: 1px solid var(--line);
-  background: var(--panel);
+  background: rgba(28, 23, 48, 0.92);
   padding: 24px;
   position: sticky;
   top: 0;
@@ -62,7 +68,8 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent), #729f78);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.34);
 }
 
 .project-form,
@@ -71,7 +78,8 @@ button {
 .scene-row {
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--panel);
+  background: rgba(28, 23, 48, 0.92);
+  box-shadow: 0 14px 38px var(--shadow);
 }
 
 .project-form {
@@ -96,11 +104,20 @@ button {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 10px 11px;
-  background: #fff;
+  background: #151124;
   color: var(--ink);
   font-size: 14px;
   text-transform: none;
   font-weight: 500;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.credential-card input:focus,
+.inline-form input:focus {
+  outline: 2px solid rgba(139, 92, 246, 0.42);
+  border-color: var(--accent);
 }
 
 .field textarea {
@@ -115,15 +132,17 @@ button {
   min-height: 38px;
   border-radius: 6px;
   padding: 0 14px;
-  background: var(--accent);
+  background: linear-gradient(135deg, #8b5cf6, #6d3de6);
   color: white;
   font-size: 14px;
   font-weight: 740;
+  box-shadow: 0 10px 22px rgba(139, 92, 246, 0.22);
 }
 
 .button.secondary {
   background: var(--panel-strong);
-  color: var(--accent);
+  color: #ddd1ff;
+  box-shadow: none;
 }
 
 .button:disabled {
@@ -186,10 +205,12 @@ button {
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
+  border: 1px solid transparent;
 }
 
 .project-tab.active {
   background: var(--panel-strong);
+  border-color: rgba(139, 92, 246, 0.45);
 }
 
 .project-tab strong {
@@ -227,16 +248,24 @@ button {
   padding: 0 8px;
   border-radius: 999px;
   background: var(--panel-strong);
-  color: var(--accent);
+  color: #d9ccff;
   font-size: 12px;
   font-weight: 740;
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.2);
+}
+
+.status.good {
+  background: rgba(34, 211, 238, 0.12);
+  color: #7de9f7;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.25);
 }
 
 .preview {
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   overflow: hidden;
-  background: #101312;
+  background: #080711;
+  border: 1px solid #3b2f5e;
 }
 
 .asset-grid {
@@ -253,12 +282,102 @@ button {
 
 .asset-thumb {
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #dfe6da, #f9fbf2);
+  background: linear-gradient(135deg, #2b2148, #171329);
   border-radius: 6px;
   display: grid;
   place-items: center;
   color: var(--muted);
   font-size: 12px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.preset {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #151124;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.preset.active {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: rgba(139, 92, 246, 0.22);
+}
+
+.credential-card,
+.length-panel,
+.render-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.credential-card {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+}
+
+.credential-card input,
+.inline-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 11px;
+  background: #151124;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.credential-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.render-panel {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.12), rgba(34, 211, 238, 0.04));
+}
+
+.render-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.render-meter span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.actions.stacked {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .jobs {

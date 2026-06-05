@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {prisma} from '@/lib/db';
 import {projectRenderDir} from '@/lib/files';
-import {concatenateChunks, renderChunk} from '@/lib/render';
+import {renderChunk} from '@/lib/render';
 import type {TimelineManifest} from '@/lib/timeline';
 
 type Context = {params: Promise<{renderJobId: string}>};
@@ -25,11 +25,9 @@ export async function POST(_: Request, context: Context) {
 
   const manifestPath = path.join(projectRenderDir(renderJob.projectId), 'timeline.json');
   const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8')) as TimelineManifest;
-  const outputPaths: string[] = [];
 
   for (const chunk of renderJob.chunks) {
     if (chunk.status === 'completed' && chunk.outputPath) {
-      outputPaths.push(chunk.outputPath);
       continue;
     }
 
@@ -50,7 +48,6 @@ export async function POST(_: Request, context: Context) {
         where: {id: chunk.id},
         data: {status: 'completed', outputPath}
       });
-      outputPaths.push(outputPath);
     } catch (error) {
       await prisma.renderChunk.update({
         where: {id: chunk.id},
@@ -68,15 +65,14 @@ export async function POST(_: Request, context: Context) {
     }
   }
 
-  const outputPath = await concatenateChunks(renderJob.projectId, outputPaths);
   await prisma.renderJob.update({
     where: {id: renderJobId},
-    data: {status: 'completed', outputPath}
+    data: {status: 'chunks_completed'}
   });
   await prisma.project.update({
     where: {id: renderJob.projectId},
-    data: {status: 'rendered'}
+    data: {status: 'chunks_completed'}
   });
 
-  return NextResponse.json({ok: true, outputPath});
+  return NextResponse.json({ok: true, status: 'chunks_completed'});
 }

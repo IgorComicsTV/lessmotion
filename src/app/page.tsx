@@ -1,8 +1,10 @@
 import {prisma} from '@/lib/db';
 import {Dashboard} from '@/components/dashboard';
+import {listCredentialSummaries} from '@/lib/credentials';
 
 export default async function Home() {
-  const projects = await prisma.project.findMany({
+  const [projects, credentials] = await Promise.all([
+    prisma.project.findMany({
     orderBy: {createdAt: 'desc'},
     include: {
       scenes: {orderBy: {order: 'asc'}},
@@ -12,7 +14,9 @@ export default async function Home() {
         include: {chunks: {orderBy: {index: 'asc'}}}
       }
     }
-  });
+    }),
+    listCredentialSummaries()
+  ]);
 
-  return <Dashboard initialProjects={projects} />;
+  return <Dashboard initialProjects={projects} initialCredentials={credentials} />;
 }

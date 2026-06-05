@@ -11,6 +11,22 @@ export type KieTask = {
 export class KieAdapter {
   constructor(private readonly apiKey = process.env.KIE_API_KEY) {}
 
+  testConnection() {
+    if (!this.apiKey) {
+      return {ok: false, status: 'missing_key', message: 'No Kie API key configured'};
+    }
+
+    if (this.apiKey.trim().length < 8) {
+      return {ok: false, status: 'failed', message: 'Kie key is too short'};
+    }
+
+    return {
+      ok: true,
+      status: 'configured',
+      message: 'Kie key saved. Live generation will validate it when a task is queued.'
+    };
+  }
+
   async generateScript(project: Project): Promise<KieTask> {
     if (!this.apiKey) {
       return {

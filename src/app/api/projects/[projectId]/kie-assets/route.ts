@@ -1,4 +1,5 @@
 import {NextResponse} from 'next/server';
+import {getProviderApiKey} from '@/lib/credentials';
 import {prisma} from '@/lib/db';
 import {KieAdapter} from '@/lib/providers/kie';
 
@@ -10,7 +11,7 @@ export async function POST(_: Request, context: Context) {
     where: {projectId},
     orderBy: {order: 'asc'}
   });
-  const adapter = new KieAdapter();
+  const adapter = new KieAdapter(await getProviderApiKey('kie'));
   let queued = 0;
 
   for (const scene of scenes) {

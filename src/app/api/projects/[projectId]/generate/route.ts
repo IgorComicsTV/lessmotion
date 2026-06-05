@@ -1,5 +1,6 @@
 import {NextResponse} from 'next/server';
 import {prisma} from '@/lib/db';
+import {getProviderApiKey} from '@/lib/credentials';
 import {KieAdapter} from '@/lib/providers/kie';
 
 type Context = {params: Promise<{projectId: string}>};
@@ -14,7 +15,7 @@ type GeneratedScene = {
 export async function POST(_: Request, context: Context) {
   const {projectId} = await context.params;
   const project = await prisma.project.findUniqueOrThrow({where: {id: projectId}});
-  const adapter = new KieAdapter();
+  const adapter = new KieAdapter(await getProviderApiKey('kie'));
   const task = await adapter.generateScript(project);
 
   await prisma.providerJob.create({
