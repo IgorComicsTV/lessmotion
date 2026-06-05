@@ -20,10 +20,15 @@ export async function POST(_: Request, context: Context) {
       data: {
         projectId,
         provider: 'kie',
-        kind: 'voiceover',
+        kind: 'elevenlabs_text_to_dialogue_v3',
         externalId: voiceover.externalId,
         status: voiceover.status,
-        requestJson: JSON.stringify({sceneId: scene.id, text: scene.narration}),
+        requestJson: JSON.stringify({
+          sceneId: scene.id,
+          model: 'elevenlabs/text-to-dialogue-v3',
+          dialogue: [{text: scene.narration, voice: 'EkK5I93UQWFDigLMpZcX'}],
+          stability: 0.5
+        }),
         responseJson: JSON.stringify(voiceover.raw)
       }
     });
