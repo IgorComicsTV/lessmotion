@@ -1,0 +1,38 @@
+{
+  "manifest": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "totalFrames": 2700,
+    "totalDurationSec": 90,
+    "attributions": [],
+    "scenes": [
+      {
+        "id": "sample-1",
+        "order": 0,
+        "title": "Opening calm",
+        "narration": "Less Motion turns a long idea into a patient, reviewable video timeline.",
+        "durationSec": 45,
+        "visualQuery": "quiet forest",
+        "selectedAssetId": null,
+        "asset": null,
+        "startFrame": 0,
+        "durationFrames": 1350,
+        "endFrame": 1350
+      },
+      {
+        "id": "sample-2",
+        "order": 1,
+        "title": "Structured rendering",
+        "narration": "Every approved scene becomes a deterministic chunk, so long videos can resume instead of starting over.",
+        "durationSec": 45,
+        "visualQuery": "editing timeline",
+        "selectedAssetId": null,
+        "asset": null,
+        "startFrame": 1350,
+        "durationFrames": 1350,
+        "endFrame": 2700
+      }
+    ]
+  }
+}

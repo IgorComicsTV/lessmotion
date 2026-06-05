@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id              String      @id @default(cuid())
+  title           String
+  theme           String
+  targetDuration  Int
+  tone            String
+  language        String
+  visualStyle     String
+  notes           String?
+  status          String      @default("draft")
+  timelineVersion Int         @default(1)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  scenes          Scene[]
+  assets          Asset[]
+  providerJobs    ProviderJob[]
+  renderJobs      RenderJob[]
+}
+
+model Scene {
+  id             String   @id @default(cuid())
+  projectId      String
+  order          Int
+  title          String
+  narration      String
+  durationSec    Int
+  visualQuery    String
+  imagePrompt    String?
+  status         String   @default("draft")
+  selectedAssetId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Asset {
+  id              String   @id @default(cuid())
+  projectId       String
+  provider        String
+  providerAssetId String?
+  type            String
+  localPath       String?
+  sourceUrl       String?
+  author          String?
+  credit          String?
+  width           Int?
+  height          Int?
+  durationSec     Float?
+  status          String   @default("available")
+  rawJson         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  project         Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProviderJob {
+  id           String   @id @default(cuid())
+  projectId    String
+  provider     String
+  kind         String
+  externalId   String?
+  status       String   @default("queued")
+  requestJson  String
+  responseJson String?
+  error        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model RenderJob {
+  id              String        @id @default(cuid())
+  projectId       String
+  status          String        @default("queued")
+  timelineVersion Int
+  outputPath      String?
+  log             String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  project         Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  chunks          RenderChunk[]
+}
+
+model RenderChunk {
+  id          String    @id @default(cuid())
+  renderJobId String
+  index       Int
+  startFrame  Int
+  endFrame    Int
+  status      String    @default("queued")
+  outputPath  String?
+  retryCount  Int       @default(0)
+  log         String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  renderJob   RenderJob @relation(fields: [renderJobId], references: [id], onDelete: Cascade)
+
+  @@unique([renderJobId, index])
+}

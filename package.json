@@ -1,0 +1,40 @@
+{
+  "name": "lessmotion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "prisma generate",
+    "db:push": "mkdir -p prisma && touch prisma/dev.db && prisma db push",
+    "studio": "remotion studio remotion/index.ts",
+    "render:sample": "remotion render remotion/index.ts LessMotion renders/sample.mp4 --props=remotion/sample-props.json",
+    "render:still": "remotion still remotion/index.ts LessMotion --frame=30 --scale=0.25 --props=remotion/sample-props.json"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "@remotion/cli": "^4.0.309",
+    "@remotion/player": "^4.0.309",
+    "@remotion/renderer": "^4.0.309",
+    "next": "^15.3.3",
+    "prisma": "^6.8.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.309",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "playwright": "^1.60.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.8"
+  }
+}
